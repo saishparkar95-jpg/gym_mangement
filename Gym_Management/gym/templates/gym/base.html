@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gym Management{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'gym/css/styles.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <a class="brand" href="{% url 'member_list' %}">
+            <span class="brand-mark">&#9818;</span>
+            <span class="brand-name">Gym <strong>Management</strong></span>
+        </a>
+
+        <nav class="top-nav" aria-label="Main navigation">
+            <a href="{% url 'member_list' %}" class="active">Home</a>
+            <a href="{% url 'member_list' %}">Members</a>
+            <a href="{% url 'member_add' %}">Admin</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

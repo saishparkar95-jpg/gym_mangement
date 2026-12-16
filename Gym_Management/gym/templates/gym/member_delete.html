@@ -1,0 +1,22 @@
+{% extends 'gym/base.html' %}
+
+{% block content %}
+<header class="topbar">
+    <div>
+        <p class="eyebrow">MEMBER MANAGEMENT</p>
+        <h1>Delete Member</h1>
+    </div>
+</header>
+
+<section class="delete-card">
+    <span class="delete-icon">&#128465;</span>
+    <h2>Remove {{ object.name }}?</h2>
+    <p>This action cannot be undone. The member's record will be permanently removed.</p>
+
+    <form method="POST" class="delete-actions">
+        {% csrf_token %}
+        <a class="secondary-button" href="{% url 'member_list' %}">Keep Member</a>
+        <button class="danger-button" type="submit">Confirm Delete</button>
+    </form>
+</section>
+{% endblock %}

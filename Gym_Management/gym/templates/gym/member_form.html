@@ -1,0 +1,40 @@
+{% extends 'gym/base.html' %}
+
+{% block content %}
+<header class="topbar">
+    <div>
+        <p class="eyebrow">MEMBER DETAILS</p>
+        <h1>{% if object %}Edit Member{% else %}Add New Member{% endif %}</h1>
+    </div>
+    <a class="secondary-button" href="{% url 'member_list' %}">&#8592; Back to Members</a>
+</header>
+
+<section class="form-card">
+    <div class="form-heading">
+        <span class="form-icon">&#9873;</span>
+        <div>
+            <h2>{% if object %}Update information{% else %}Member registration{% endif %}</h2>
+            <p>Enter the member's complete gym profile.</p>
+        </div>
+    </div>
+
+    <form method="POST" class="member-form">
+        {% csrf_token %}
+
+        {% for field in form %}
+        <div class="form-field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+            <span class="field-error">{{ field.errors|striptags }}</span>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <div class="form-actions">
+            <a class="secondary-button" href="{% url 'member_list' %}">Cancel</a>
+            <button class="primary-button" type="submit">&#10003; Save Member</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
